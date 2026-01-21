@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love You Partner 💖</title>
+<style>
+/* ===== GENERAL RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;font-family:'Arial',sans-serif;}
+body{overflow-x:hidden;}
+
+/* ===== SECTIONS ===== */
+section{
+  height:100vh;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  padding:10px;
+}
+
+/* ===== CARD ===== */
+.card{
+  width:90%;
+  max-width:380px;
+  background:rgba(255,255,255,0.95);
+  border-radius:25px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+  z-index:2;
+}
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(45deg,#ff0066,#ff66aa);
+  color:#fff;
+  font-size:16px;
+  margin-top:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.05);}
+input{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:15px;
+  border:2px solid #ff66aa;
+  font-size:15px;
+  transition:0.2s;
+}
+input:focus{outline:none;box-shadow:0 0 8px #ff66aa;}
+
+/* ===== PAGE COLORS ===== */
+#page1{background:#ffe6f0;} /* soft pink */
+#page2{background:#ffccd9;} /* rose pink */
+#page3{background:#ffd6e8;} /* lavender pink */
+#page4{background:#000;color:#00ff99;font-family:monospace;flex-direction:column;justify-content:center;align-items:center;text-align:center;} /* hacking page black */
+#page5{background:#ffb3c6;} /* peach pink */
+#page6{background:#ff99b3;display:flex;justify-content:space-between;padding:20px;} /* romantic pink gradient */
+
+/* ===== PAGE 1 ===== */
+#page1 .pickup{
+  font-size:24px;
+  color:#8b0038;
+  font-weight:bold;
+  text-shadow:0 0 15px #ff66aa;
+  animation:popText 1s ease forwards;
+}
+@keyframes popText{
+  0%{opacity:0; transform:scale(0.5);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+/* ===== PAGE 2 ===== */
+#page2 p{
+  font-size:20px;
+  color:#4d0026;
+  font-weight:600;
+  text-shadow:0 0 10px #ff66aa;
+}
+
+/* ===== PAGE 3 ===== */
+#page3 #loveCount{
+  font-size:28px;
+  color:#cc0052;
+  margin:10px 0;
+  font-weight:bold;
+  transition:transform .2s;
+}
+
+/* ===== PAGE 4 ===== */
+#terminalBox{
+  width:95%;
+  max-width:400px;
+  height:60vh;
+  border:2px solid #00ff99;
+  border-radius:15px;
+  padding:10px;
+  overflow-y:auto;
+  background:#020202;
+  box-shadow:0 0 25px #00ff99;
+}
+#terminal{white-space:pre-wrap;line-height:1.4}
+.flicker{animation:flicker .15s infinite;}
+@keyframes flicker{50%{opacity:.4}}
+#reveal{
+  display:none;
+  margin-top:15px;
+  text-align:center;
+  font-size:24px;
+  font-weight:900;
+  color:#ff0066;
+}
+.pop{display:inline-block;animation:pop .4s ease;}
+@keyframes pop{
+  0%{transform:scale(0);opacity:0;}
+  60%{transform:scale(1.6);opacity:1;}
+  100%{transform:scale(1);}
+}
+
+/* ===== PAGE 6 ===== */
+#centerLove{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:36px;
+  font-weight:900;
+  color:#4d0026;
+  text-shadow:0 0 15px #ff66aa;
+}
+#rightAnswers{
+  flex:1;
+  background:rgba(255,255,255,0.95);
+  border-radius:15px;
+  padding:15px;
+  overflow-y:auto;
+}
+.q{font-weight:bold;color:#990033;}
+.shareBtn{background:#25D366;width:100%;padding:12px;border-radius:20px;margin-top:10px;}
+
+/* ===== HEART FALL ===== */
+.heartFall{
+  position:fixed;
+  top:-20px;
+  animation:fall linear infinite;
+  z-index:1;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <div class="card">
+    <div class="pickup">Welcome to my dear partner 💖</div>
+    <a href="#page2"><button>Next 💕</button></a>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <div class="card">
+    <p>Idhu en heart oda secret messages unakku 💕💌</p>
+    <a href="#page3"><button>Next 😍</button></a>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div class="card">
+    <h3 style="color:#990033">Evlo Love? 💗💘</h3>
+    <button id="collectBtn">Collect 💗</button>
+    <div id="loveCount">0 ❤️</div>
+    <a href="#page4"><button>Next 😈</button></a>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4">
+  <div id="terminalBox">
+    <div id="terminal"></div>
+  </div>
+  <div id="reveal"></div>
+  <a href="#page5"><button id="nextPage4" style="display:none">Next 💖</button></a>
+</section>
+
+<!-- PAGE 5 -->
+<section id="page5">
+  <div class="card">
+    <input id="q1" placeholder="Unnaku enniya pudikkuma? 💕">
+    <input id="q2" placeholder="Namma 1st meet feel eppidi? 😌">
+    <input id="q3" placeholder="En character change pannanu na ennadhu?">
+    <input id="q4" placeholder="Life full-aa en kooda iruppaya? 🥺">
+    <input id="q5" placeholder="Indha website design eppidi? 😍">
+    <button onclick="save()">Submit 💌</button>
+    <a href="#page6"><button>Next 💖</button></a>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section id="page6">
+  <div id="centerLove">Love You 💖💘</div>
+  <div id="rightAnswers">
+    <div id="answers"></div>
+    <button class="shareBtn" onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+  </div>
+</section>
+
+<script>
+/* ===== LOVE COUNT ===== */
+let love=0;
+collectBtn.onclick=()=>{
+  love++;
+  loveCount.innerText=love+" ❤️";
+  loveCount.style.transform="scale(1.3)";
+  setTimeout(()=>loveCount.style.transform="scale(1)",150);
+};
+
+/* ===== HEART RAIN ===== */
+let heartInterval=null;
+function startHearts(){
+  if(heartInterval) return;
+  heartInterval=setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heartFall";
+    let hearts=["💖","💘","💗","💕"];
+    h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=12+Math.random()*25+"px";
+    h.style.animationDuration=3+Math.random()*4+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },300);
+}
+function stopHearts(){
+  clearInterval(heartInterval);
+  heartInterval=null;
+  document.querySelectorAll(".heartFall").forEach(h=>h.remove());
+}
+startHearts();
+window.addEventListener("scroll",()=>{
+  if(page4.getBoundingClientRect().top<innerHeight) stopHearts();
+  if(page5.getBoundingClientRect().top<innerHeight) startHearts();
+});
+
+/* ===== HACKING PAGE 4 ===== */
+const hackLines=[
+"[+] Initializing darknet modules... 💻",
+"[+] Establishing secure tunnel... 🔐",
+"[!] WARNING: Heart firewall detected ❤️",
+"[+] Bypassing security...",
+"[+] Injecting love virus... 💖",
+"[+] Heart hacked successfully ❤️💘"
+];
+let terminal=document.getElementById("terminal");
+let line=0,started=false;
+
+function typeLine(text,i=0){
+  if(i<text.length){
+    let s=document.createElement("span");
+    s.innerHTML=text[i]===" "?"&nbsp;":text[i];
+    if(Math.random()<0.05) s.className="flicker";
+    terminal.appendChild(s);
+    setTimeout(()=>typeLine(text,i+1),45);
+  }else{
+    terminal.innerHTML+="<br>";
+    line++;
+    if(line<hackLines.length){
+      setTimeout(()=>typeLine(hackLines[line]),300);
+    }else{
+      setTimeout(()=>{
+        nextPage4.style.display="block";
+        showPopText("Bayandhutiyaa? 😅 Un heart mattum dhaan hack panninen 💖💘💗");
+      },500);
+    }
+  }
+}
+window.addEventListener("scroll",()=>{
+  if(!started && page4.getBoundingClientRect().top<innerHeight){
+    started=true;
+    typeLine(hackLines[0]);
+  }
+});
+
+function showPopText(text){
+  reveal.style.display="block";
+  reveal.innerHTML="";
+  let i=0;
+  (function t(){
+    if(i<text.length){
+      let sp=document.createElement("span");
+      sp.className="pop";
+      sp.innerHTML=text[i]===" "?"&nbsp;":text[i];
+      reveal.appendChild(sp);
+      i++;
+      setTimeout(t,50);
+    }
+  })();
+}
+
+/* ===== SAVE + SHARE ===== */
+let qaData=[];
+function save(){
+  qaData=[
+    ["Unnaku enniya pudikkuma?",q1.value],
+    ["Namma 1st meet feel eppidi?",q2.value],
+    ["En character change pannanu na ennadhu?",q3.value],
+    ["Life full-aa en kooda iruppaya?",q4.value],
+    ["Indha website design eppidi?",q5.value]
+  ];
+  answers.innerHTML=qaData.map(q=>`<div><b>${q[0]}</b><br>${q[1]}</div><br>`).join("");
+}
+function shareWhatsApp(){
+  let msg="💖 Love You 💖\n\n";
+  qaData.forEach(q=>msg+=q[0]+"\n👉 "+q[1]+"\n\n");
+  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
